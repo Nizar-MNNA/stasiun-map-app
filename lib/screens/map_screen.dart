@@ -161,7 +161,7 @@ class _MapScreenState extends State<MapScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Statistik Akses Stasiun'),
+        title: const Text('Peta Tematik Stasiun'),
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
       ),
@@ -171,9 +171,13 @@ class _MapScreenState extends State<MapScreen> {
           PopupScope(
             popupController: popupController,
             child: FlutterMap(
-              options: const MapOptions(
+              options: MapOptions(
                 initialCenter: LatLng(-2.5, 118.0),
                 initialZoom: 3.5,
+                onTap: (_, __) => popupController.hideAllPopups(),
+                interactionOptions: InteractionOptions(
+                  flags: InteractiveFlag.all & ~InteractiveFlag.doubleTapZoom,
+                ),
               ),
               children: [
                 TileLayer(
@@ -197,43 +201,47 @@ class _MapScreenState extends State<MapScreen> {
                       popupController: popupController,
                       popupBuilder: (context, marker) {
                         final stasiun = (marker.key as ValueKey<Stasiun>).value;
-                        return Card(
-                          child: IntrinsicWidth(
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      const Icon(Icons.train, size: 16),
-                                      const SizedBox(width: 4),
-                                      Text(stasiun.name),
-                                    ],
-                                  ),
-                                  Row(
-                                    children: [
-                                      const Icon(Icons.location_city, size: 16),
-                                      const SizedBox(width: 4),
-                                      Text(stasiun.city),
-                                    ],
-                                  ),
-                                  Row(
-                                    children: [
-                                      const Icon(Icons.account_balance, size: 16),
-                                      const SizedBox(width: 4),
-                                      Text(stasiun.province),
-                                    ],
-                                  ),
-                                  Row(
-                                    children: [
-                                      const Icon(Icons.location_on, size: 16),
-                                      const SizedBox(width: 4),
-                                      Text('${stasiun.latitude}, ${stasiun.longitude}'),
-                                    ],
-                                  ),
-                                ],
+                        return GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () {},
+                          child: Card(
+                            child: IntrinsicWidth(
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        const Icon(Icons.train, size: 16),
+                                        const SizedBox(width: 4),
+                                        Text(stasiun.name),
+                                      ],
+                                    ),
+                                    Row(
+                                      children: [
+                                        const Icon(Icons.location_city, size: 16),
+                                        const SizedBox(width: 4),
+                                        Text(stasiun.city),
+                                      ],
+                                    ),
+                                    Row(
+                                      children: [
+                                        const Icon(Icons.account_balance, size: 16),
+                                        const SizedBox(width: 4),
+                                        Text(stasiun.province),
+                                      ],
+                                    ),
+                                    Row(
+                                      children: [
+                                        const Icon(Icons.location_on, size: 16),
+                                        const SizedBox(width: 4),
+                                        Text('${stasiun.latitude}, ${stasiun.longitude}'),
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
